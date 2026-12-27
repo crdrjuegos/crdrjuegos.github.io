@@ -7,6 +7,13 @@ document.querySelectorAll('.anio').forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
+// Si un icono de Google Play no carga, se usa la copia local de img/
+document.querySelectorAll('img[data-respaldo]').forEach((img) => {
+  const usarRespaldo = () => { img.src = img.dataset.respaldo; };
+  if (img.complete && img.naturalWidth === 0) usarRespaldo();
+  else img.addEventListener('error', usarRespaldo, { once: true });
+});
+
 // Fondo de la barra al hacer scroll
 const barra = document.querySelector('.barra');
 const actualizarBarra = () => barra.classList.toggle('fija', scrollY > 10);
