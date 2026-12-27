@@ -5,6 +5,8 @@ Sitio estático (HTML, CSS y JS sin librerías) publicado con GitHub Pages.
 ## Regla principal
 **No modificar, renombrar ni borrar `app-ads.txt`** (ningún `.txt`). Lo usa AdMob y debe quedar en la raíz.
 
+Estas notas van en `.claude/` para que GitHub Pages no las publique. No agregar `.nojekyll`, porque las haría visibles en la web. El repositorio es público: no guardar claves ni datos privados.
+
 ## URLs del sitio
 - Inicio: https://crdrjuegos.github.io/
 - Política de privacidad: https://crdrjuegos.github.io/privacidad.html
