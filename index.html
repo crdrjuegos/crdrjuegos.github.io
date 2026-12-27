@@ -1,78 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bienvenido</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #18181b 0%, #09090b 100%);
-      color: #ffffff;
-      padding: 1.5rem;
-    }
-
-    .card {
-      max-width: 480px;
-      width: 100%;
-      text-align: center;
-      padding: 3rem 2rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    h1 {
-      font-size: 2.75rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, #ffffff 30%, #d4af37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p {
-      color: #a1a1aa;
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      background: #d4af37;
-      color: #09090b;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 999px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latcent Studio | Apps y juegos para Android</title>
+  <meta name="description" content="Latcent Studio crea apps para Android: LancetMusic, Notaverso y Vórtex. Muy pronto, también juegos.">
+  <meta name="theme-color" content="#0b0708">
+  <meta property="og:title" content="Latcent Studio">
+  <meta property="og:description" content="Apps para Android y, muy pronto, juegos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="animacion.js" defer></script>
 </head>
 <body>
-  <main class="card">
-    <h1>Bienvenido</h1>
-    <p>Estamos preparando algo genial para ti. Muy pronto tendrás acceso a todas nuestras novedades.</p>
-    <a href="#" class="btn">Explorar</a>
+  <canvas id="estrellas" aria-hidden="true"></canvas>
+
+  <header class="barra">
+    <a class="marca" href="#inicio">
+      <img src="img/logo.png" alt="" width="40" height="40">
+      <span>Latcent Studio</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu">
+      <a href="#apps">Apps</a>
+      <a href="#futuro">Lo que viene</a>
+      <a href="#estudio">Estudio</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Ideas en órbita,<br><em>apps en tu mano.</em></h1>
+        <p>Somos Latcent Studio. Creamos apps para Android que se ven bien y se usan fácil. Pronto, también juegos.</p>
+        <div class="acciones">
+          <a class="btn btn-oro" href="#apps">Ver nuestras apps</a>
+          <a class="btn btn-linea" href="#contacto">Escríbenos</a>
+        </div>
+      </div>
+
+      <div class="orbita" aria-hidden="true">
+        <div class="anillo a1"></div>
+        <div class="anillo a2"></div>
+        <img class="nucleo" src="img/logo.png" alt="">
+        <img class="satelite" src="img/lancetmusic.png" alt="">
+        <img class="satelite" src="img/notaverso.png" alt="">
+        <img class="satelite" src="img/vortex.png" alt="">
+      </div>
+    </section>
+
+    <section id="apps">
+      <h2 class="revelar">Nuestras apps</h2>
+      <div class="rejilla">
+        <!-- Para cambiar un enlace: reemplaza el href por el de la ficha, p. ej.
+             https://play.google.com/store/apps/details?id=TU.PAQUETE -->
+        <article class="tarjeta revelar" style="--acento:#2ee6a6">
+          <img src="img/lancetmusic.png" alt="Icono de LancetMusic" width="120" height="120">
+          <h3>LancetMusic</h3>
+          <p>Tu reproductor de música. Dale play y disfruta tus canciones.</p>
+          <a href="https://play.google.com/store/search?q=LancetMusic&amp;c=apps" target="_blank" rel="noopener">Buscar en Google Play</a>
+        </article>
+
+        <article class="tarjeta revelar" style="--acento:#a98bff">
+          <img src="img/notaverso.png" alt="Icono de Notaverso" width="120" height="120">
+          <h3>Notaverso</h3>
+          <p>Cuadernos, listas, pizarras, lienzos y recordatorios en un solo lugar.</p>
+          <a href="https://play.google.com/store/search?q=Notaverso&amp;c=apps" target="_blank" rel="noopener">Buscar en Google Play</a>
+        </article>
+
+        <article class="tarjeta revelar" style="--acento:#4fc3ff">
+          <img src="img/vortex.png" alt="Icono de Vórtex" width="120" height="120">
+          <h3>Vórtex</h3>
+          <p>Ruleta de decisiones. Cuando no sepas qué elegir, gira.</p>
+          <a href="https://play.google.com/store/search?q=V%C3%B3rtex+Ruleta+de+Decisiones&amp;c=apps" target="_blank" rel="noopener">Buscar en Google Play</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="futuro">
+      <h2 class="revelar">Lo que viene</h2>
+      <div class="rejilla">
+        <div class="futuro revelar">
+          <h3>Juegos</h3>
+          <p>Estamos preparando el salto a los videojuegos móviles.</p>
+        </div>
+        <div class="futuro revelar">
+          <h3>Más apps</h3>
+          <p>Nuevas herramientas para el día a día.</p>
+        </div>
+        <div class="futuro revelar">
+          <h3>Mejoras</h3>
+          <p>Actualizaciones guiadas por lo que nos cuentan los usuarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estudio" class="estudio revelar">
+      <h2>El estudio</h2>
+      <p>Latcent Studio es un estudio independiente. Cada app nace de una idea sencilla: que sea útil, que se vea bien y que dé gusto abrirla.</p>
+    </section>
+
+    <section id="contacto" class="contacto revelar">
+      <h2>¿Una idea, un error o una sugerencia?</h2>
+      <p>Escríbenos y cuéntanos en qué app fue.</p>
+      <a class="correo" href="mailto:crdrjuegos@gmail.com">crdrjuegos@gmail.com</a>
+      <button class="btn btn-linea" type="button" id="copiar">Copiar correo</button>
+      <p id="aviso" role="status"></p>
+    </section>
   </main>
+
+  <footer>
+    <span>© <span class="anio">2026</span> Latcent Studio</span>
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+  </footer>
 </body>
 </html>
